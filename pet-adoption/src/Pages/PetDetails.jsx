@@ -9,6 +9,8 @@ import {
 } from "../utils/sweetAlert";
 import "./PetDetails.css";
 
+const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function PetDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -23,9 +25,7 @@ function PetDetails() {
   useEffect(() => {
     const fetchPet = async () => {
       try {
-        const response = await fetch(
-          `https://pawhaven-server.onrender.com/pets/${id}`
-        );
+        const response = await fetch(`${API}/pets/${id}`);
 
         if (response.ok) {
           const data = await response.json();
@@ -80,9 +80,7 @@ function PetDetails() {
   useEffect(() => {
     const fetchUploadedReports = async () => {
       try {
-        const response = await fetch(
-          "https://pawhaven-server.onrender.com/petDocuments"
-        );
+        const response = await fetch(`${API}/petDocuments`);
 
         if (!response.ok) {
           throw new Error("Unable to fetch uploaded reports.");
@@ -528,4 +526,3 @@ function PetDetails() {
 }
 
 export default PetDetails;
-

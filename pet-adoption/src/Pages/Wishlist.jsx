@@ -9,7 +9,7 @@ import {
   showSuccess,
 } from "../utils/sweetAlert";
 
-const API = "https://pawhaven-server.onrender.com";
+const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 function getWishlistIds() {
   try {

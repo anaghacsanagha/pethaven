@@ -4,6 +4,8 @@ import { Container, Row, Col, Form, Button } from "react-bootstrap";
 import SectionTitle from "../Components/SectionTitle";
 import { showSuccess, showError } from "../utils/sweetAlert";
 
+const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -31,9 +33,7 @@ function Contact() {
     };
 
     try {
-      const response = await fetch(
-        "https://pawhaven-server.onrender.com/messages",
-        {
+     const response = await fetch(`${API}/messages`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

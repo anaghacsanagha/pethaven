@@ -7,6 +7,8 @@ import SearchBar from "../Components/SearchBar";
 import PetFilter from "../Components/PetFilter";
 import SectionTitle from "../Components/SectionTitle";
 
+const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function Pets() {
   const [searchParams] = useSearchParams();
 
@@ -32,7 +34,7 @@ function Pets() {
         setLoading(true);
         setError("");
 
-        const response = await fetch("https://pawhaven-server.onrender.com/pets");
+        const response = await fetch(`${API}/pets`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch pets");
@@ -222,4 +224,3 @@ function Pets() {
 }
 
 export default Pets;
-

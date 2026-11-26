@@ -9,6 +9,8 @@ import {
   showWarning,
 } from "../utils/sweetAlert";
 
+const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function VaccinationCalendar() {
   const user = JSON.parse(localStorage.getItem("pawhavenUser"));
 
@@ -71,7 +73,7 @@ function VaccinationCalendar() {
   useEffect(() => {
     if (!user?.id) return;
 
-    fetch("https://pawhaven-server.onrender.com/vaccinationAppointments")
+    fetch(`${API}/vaccinationAppointments`)
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load appointments");
         return res.json();
@@ -115,7 +117,7 @@ function VaccinationCalendar() {
 
     try {
       const response = await fetch(
-        "https://pawhaven-server.onrender.com/vaccinationAppointments",
+        `${API}/vaccinationAppointments`,
         {
           method: "POST",
           headers: {
@@ -165,7 +167,7 @@ function VaccinationCalendar() {
 
     try {
       const response = await fetch(
-        `https://pawhaven-server.onrender.com/vaccinationAppointments/${id}`,
+        `${API}/vaccinationAppointments/${id}`,
         { method: "DELETE" }
       );
 

@@ -2,8 +2,16 @@
 const jsonServer = require("json-server");
 const bodyParser = require("body-parser");
 const path = require("path");
+const cors = require("cors");
 
 const server = jsonServer.create();
+
+// CORS configuration
+server.use(cors({
+  origin: "https://pawhaven-three.vercel.app",
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+}));
 
 // Use deployment database
 const router = jsonServer.router(
@@ -40,7 +48,6 @@ server.delete("/delete-account/:id", async (req, res) => {
     const userId = String(req.params.id);
     const db = router.db;
 
-    // Find user
     const user = db
       .get("users")
       .find((item) => String(item.id) === userId)
@@ -55,7 +62,6 @@ server.delete("/delete-account/:id", async (req, res) => {
 
     const userEmail = String(user.email || "").toLowerCase();
 
-    // Find user's pets
     const ownedPets = db
       .get("pets")
       .filter((pet) => String(pet.ownerId) === userId)

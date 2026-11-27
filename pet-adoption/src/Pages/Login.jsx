@@ -1,8 +1,8 @@
 
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-// import Header from "../Components/Header";
-// import Footer from "../Components/Footer";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+
 import API from "../utils/api";
 import { showSuccess } from "../utils/sweetAlert";
 
@@ -16,6 +16,7 @@ function Login() {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -95,8 +96,6 @@ function Login() {
 
   return (
     <>
-      {/* <Header /> */}
-
       <section className="auth-section">
         <div className="auth-container login-container">
 
@@ -142,14 +141,29 @@ function Login() {
               <div className="auth-input-group">
                 <label>Password</label>
 
-                <input
-                  type="password"
-                  name="password"
-                  placeholder="Enter your password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  required
-                />
+                <div className="password-field">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    placeholder="Enter your password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="password-toggle"
+                    onClick={() =>
+                      setShowPassword(!showPassword)
+                    }
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                  >
+                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                  </button>
+                </div>
               </div>
 
               {error && (
@@ -174,8 +188,6 @@ function Login() {
           </div>
         </div>
       </section>
-
-      {/* <Footer /> */}
     </>
   );
 }
